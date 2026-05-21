@@ -1,6 +1,6 @@
 # ossorb
 
-> Your AI agent just generated 200 lines of WebSocket reconnection logic from scratch.
+> Your AI agent just generated 2000 lines of WebSocket reconnection logic from scratch.
 > `reconnecting-websocket` has been MIT-licensed, battle-tested, and production-hardened for 8 years.
 
 **ossorb** finds proven OSS implementations, slices out exactly what you need, and absorbs it into your codebase — with full provenance tracking and minimal token waste.
