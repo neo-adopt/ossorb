@@ -8,7 +8,7 @@ import { banner, spinner, bold, dim, green, yellow, red, cyan } from './utils/ui
 
 program
   .name('ossorb')
-  .description('Absorb battle-tested OSS implementations before generating from scratch')
+  .description("The Don't Code Harness — check open source before generating from scratch")
   .version('0.1.0')
   .hook('preAction', async () => {
     await ensureCacheDir();

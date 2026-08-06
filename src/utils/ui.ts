@@ -12,7 +12,8 @@ export const magenta = (s: string) => `${esc('35')}${s}${esc('39')}`;
 
 export function banner() {
   console.log('');
-  console.log(bold('  ossorb') + dim(' — absorb battle-tested OSS before generating from scratch'));
+  console.log(bold('  OSSorb') + dim(" — The Don't Code Harness"));
+  console.log(dim('  Coding is done... because GitHub is.'));
   console.log('');
 }
 

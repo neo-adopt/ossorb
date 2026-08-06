@@ -1,7 +1,7 @@
 {
   "name": "ossorb",
   "version": "0.1.0",
-  "description": "Absorb battle-tested open source implementations before generating code from scratch",
+  "description": "OSSorb — The Don't Code Harness. Check open source before coding agents generate from scratch",
   "type": "module",
   "bin": {
     "ossorb": "dist/cli.mjs"
@@ -38,7 +38,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/AnirudhPal/ossorb"
+    "url": "https://github.com/neo-adopt/ossorb"
   },
   "engines": {
     "node": ">=20"
