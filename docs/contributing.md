@@ -1,65 +1,48 @@
-# Contributing to OSSORB
+# Contributing to OSSorb
 
-## Getting Started
+## Getting started
 
 ```bash
-# Clone the repo
-git clone https://github.com/AnirudhPal/ossorb.git
+git clone git@github.com:neo-adopt/ossorb.git
 cd ossorb
-
-# Install dependencies
 pnpm install
-
-# Build all packages
-pnpm build
-
-# Run the MCP server locally
-cd apps/mcp-server && pnpm start
-```
-
-## Project Structure
-
-- `packages/core` - Shared types, interfaces, errors
-- `packages/github-search` - GitHub API search provider
-- `packages/ranking-engine` - Result ranking algorithms
-- `packages/license-engine` - License detection and compatibility
-- `packages/provenance` - Attribution tracking
-- `packages/ast-extraction` - Code symbol extraction
-- `packages/embeddings` - Semantic search (vector similarity)
-- `packages/adapters/*` - Agent-specific formatters
-- `apps/mcp-server` - MCP server (main integration point)
-- `apps/cli` - Command-line interface
-- `apps/vscode-extension` - VSCode extension
-
-## Adding a Search Provider
-
-1. Create a new package in `packages/` (e.g., `packages/gitlab-search`)
-2. Implement the search interface from `@ossorb/core`
-3. Add it as a dependency to `apps/mcp-server` and `apps/cli`
-4. Register it in the search tool handler
-
-## Adding an Agent Adapter
-
-1. Create a new directory in `packages/adapters/` (e.g., `packages/adapters/gemini`)
-2. Implement the `AgentAdapter` interface from `@ossorb/adapter-cursor`
-3. Export the adapter class
-
-## Development
-
-```bash
-# Type check everything
 pnpm typecheck
-
-# Run tests
+pnpm build
 pnpm test
-
-# Build a specific package
-pnpm --filter @ossorb/core build
 ```
 
-## Pull Requests
+## Project structure
 
-- One feature per PR
-- Include tests for new functionality
-- Update provenance docs if changing attribution logic
-- Run `pnpm typecheck` before submitting
+- `src/cli.ts` — command definitions and phase orchestration
+- `src/phases/` — search, slice, summarize, plan, and patch workflows
+- `src/core/` — GitHub access, ranking, licensing, cache, types, and provenance
+- `src/ast/` — source parsing, symbol discovery, dependency analysis, and slicing
+- `src/transforms/` — deterministic file, import, symbol, and package transforms
+- `src/utils/` — filesystem, git, prompt, and terminal helpers
+- `docs/` — architecture, licensing, provenance, roadmap, and contribution guidance
+
+## Positioning and copy
+
+OSSorb is the product name; do not rename the repository, package, executable,
+configuration namespace, or public interfaces. **The Don't Code Harness** is the
+category tagline.
+
+When documenting an intervention, keep the roles explicit:
+
+1. The main coding agent requests permission to generate code.
+2. OSSorb evaluates prior art and recommends a reuse path when the evidence supports
+   it.
+3. The user decides whether to reuse, inspect further, or override.
+
+Use **Allow never** only for the main agent's specific redundant generation request.
+Do not present it as a permission setting applied to OSSorb or as a universal ban on
+new code. Qualify repository health, license, security, and compatibility claims with
+the evidence actually available.
+
+## Pull requests
+
+- Keep one feature or fix per PR.
+- Include tests for behavioral changes.
+- Update copy-oriented examples when user-facing language changes.
+- Update provenance documentation when attribution behavior changes.
+- Run `pnpm typecheck`, `pnpm build`, and `pnpm test` before submitting.

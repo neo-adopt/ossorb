@@ -1,51 +1,64 @@
 # Licensing Guide
 
-## OSSORB License Policy
+## What OSSorb checks
 
-OSSORB itself is licensed under Apache-2.0.
+OSSorb itself is licensed under Apache-2.0.
 
-When absorbing code from external repositories, OSSORB enforces license compatibility to protect users.
+During search, OSSorb uses GitHub's repository-level license metadata and the selected
+license policy to filter candidates. That metadata is evidence for review; it is not a
+legal determination or a guarantee that every file in a repository has the same
+license.
 
-## License Tiers
+## License policies
 
-### Permissive (Default - Allowed)
+### `permissive` (default)
 
-| License | SPDX ID | Notes |
-|---------|---------|-------|
-| MIT | MIT | Attribution required |
-| Apache 2.0 | Apache-2.0 | Attribution + NOTICE file required |
-| BSD 2-Clause | BSD-2-Clause | Attribution required |
-| BSD 3-Clause | BSD-3-Clause | Attribution + no-endorsement clause |
-| ISC | ISC | Attribution required |
-| Unlicense | Unlicense | Public domain equivalent |
+The default policy recognizes these SPDX identifiers:
 
-### Weak Copyleft (Optional - Configurable)
+| License      | SPDX ID        |
+| ------------ | -------------- |
+| MIT          | `MIT`          |
+| Apache 2.0   | `Apache-2.0`   |
+| BSD 2-Clause | `BSD-2-Clause` |
+| BSD 3-Clause | `BSD-3-Clause` |
+| ISC          | `ISC`          |
+| Unlicense    | `Unlicense`    |
 
-| License | SPDX ID | Notes |
-|---------|---------|-------|
-| MPL 2.0 | MPL-2.0 | File-level copyleft |
-| LGPL 2.1 | LGPL-2.1 | Library-level copyleft |
-| LGPL 3.0 | LGPL-3.0 | Library-level copyleft |
+### `copyleft`
 
-### Strong Copyleft (Blocked by Default)
+This policy includes the permissive set plus the weak-copyleft identifiers currently
+recognized by OSSorb:
 
-| License | SPDX ID | Risk |
-|---------|---------|------|
-| GPL 2.0 | GPL-2.0-only | Viral - entire project must be GPL |
-| GPL 3.0 | GPL-3.0-only | Viral + patent clause |
-| AGPL 3.0 | AGPL-3.0-only | Viral + network use clause |
+| License                    | SPDX ID         |
+| -------------------------- | --------------- |
+| Mozilla Public License 2.0 | `MPL-2.0`       |
+| GNU LGPL 2.1               | `LGPL-2.1-only` |
+| GNU LGPL 3.0               | `LGPL-3.0-only` |
 
-## Attribution Requirements
+### `any`
 
-OSSORB automatically generates attribution records in `.ossorb-manifest.yaml`. This file should be committed to your repository.
+This policy skips license filtering. It may return repositories with strong copyleft,
+unknown, mixed, or otherwise unsuitable licensing. Use it only when you intend to
+perform the review yourself.
 
-For MIT and BSD licenses, the original copyright notice must be preserved. OSSORB includes these in the manifest.
+## Configure the CLI
 
-For Apache-2.0, any NOTICE file content from the source must also be preserved.
+```bash
+ossorb search "retry backoff" --license permissive
+ossorb search "retry backoff" --license copyleft
+ossorb search "retry backoff" --license any
+```
 
-## Configuring License Policy
+## Review before reuse
 
-In MCP tool calls:
-- `licensePolicy: "permissive"` - Only MIT, Apache-2.0, BSD, ISC, Unlicense
-- `licensePolicy: "copyleft"` - Includes MPL, LGPL (use with caution)
-- `licensePolicy: "any"` - No filtering (not recommended)
+Before approving an adaptation plan:
+
+1. Read the source repository's license and any file-level notices.
+2. Confirm that the selected files are covered by the expected license.
+3. Preserve copyright, attribution, and `NOTICE` material when required.
+4. Review compatibility with the target project's distribution model.
+5. Seek legal advice when the obligations are unclear.
+
+OSSorb does not currently parse every source file for license headers, preserve notice
+files automatically, check organization-specific policy, or guarantee license
+compatibility. Treat its license result as one input to the user's final decision.
